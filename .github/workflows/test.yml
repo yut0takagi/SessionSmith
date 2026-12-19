@@ -15,13 +15,16 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ['3.9', '3.10', '3.11', '3.12']
+        python-version: ['3.10', '3.11', '3.12']
         # Windows / macOS は OS 依存の挙動（ProcessLock / アトミック書き込み /
         # パス検証 / ファイル名の大文字小文字）の確認が目的なので、
         # 代表として最新のサポートバージョンのみ実行する。
         # macOS の APFS は既定で大文字小文字を区別しないため、
         # 参照名の解決（issue #51）のような問題は macOS でも顕在化する。
         include:
+          # ubuntu-latest（26.04）には Python 3.9 のビルドが無いので、3.9 だけ 24.04 で回す
+          - os: ubuntu-24.04
+            python-version: '3.9'
           - os: windows-latest
             python-version: '3.12'
           - os: macos-latest
